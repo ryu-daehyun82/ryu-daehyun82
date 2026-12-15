@@ -22,6 +22,7 @@ AI Systems Architect & Engineer — building **evidence-bound LLM verification, 
 | Repository | CI | Focus & Verified Metrics |
 |---|---|---|
 | [`aica-orchestrator`](https://github.com/ryu-daehyun82/aica-orchestrator) | [![CI](https://github.com/ryu-daehyun82/aica-orchestrator/actions/workflows/ci.yml/badge.svg)](https://github.com/ryu-daehyun82/aica-orchestrator/actions/workflows/ci.yml) | AI execution governance & hybrid routing kernel: HMAC permits, bounded budget reservations, SQLite idempotency ledger, and guarded local/Docker runners. |
+| [`variable-params-router`](https://github.com/ryu-daehyun82/variable-params-router) | [![CI](https://github.com/ryu-daehyun82/variable-params-router/actions/workflows/ci.yml/badge.svg)](https://github.com/ryu-daehyun82/variable-params-router/actions/workflows/ci.yml) | Pre-call LLM state routing, Shadow A/B policy comparison (`0` extra LLM calls), `COMMIT / DEFER / REJECT` verdict engine, circuit breaker, and auto-rollback guard (`114` tests passing). |
 | [`dev-verify-core`](https://github.com/ryu-daehyun82/dev-verify-core) | [![CI](https://github.com/ryu-daehyun82/dev-verify-core/actions/workflows/ci.yml/badge.svg)](https://github.com/ryu-daehyun82/dev-verify-core/actions/workflows/ci.yml) | Hash-bound coding verification core: Python AST graph, SQLite FTS5 scoped retrieval / ContextPack, Logic IR simulation, and FastAPI boundary (`231` tests passing). |
 | [`dev-verify-cli`](https://github.com/ryu-daehyun82/dev-verify-cli) | [![CI](https://github.com/ryu-daehyun82/dev-verify-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/ryu-daehyun82/dev-verify-cli/actions/workflows/ci.yml) | Standalone Python 3.11 stdlib verification CLI binding candidates, frozen pytest oracles, and trigger-protected approvals (`76` tests passing). |
 
@@ -40,7 +41,7 @@ AI Systems Architect & Engineer — building **evidence-bound LLM verification, 
 ```mermaid
 flowchart LR
     In[Untrusted Input / Context] --> Safety["Safety & Trust Gates (llm-safety-guard / hallucination-cure)"]
-    Safety --> Gov["Execution & Routing Kernel (aica-orchestrator)"]
+    Safety --> Gov["Execution & Routing Kernel (aica-orchestrator / variable-params-router)"]
     Gov --> Verify["Code & Oracle Verification (dev-verify-core / dev-verify-cli)"]
     Gov --> Gen["Structured Output & Pattern Governance (slidegraph-plugin / upe-web-source-collector / storyseed)"]
 ```
